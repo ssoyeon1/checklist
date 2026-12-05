@@ -1,12 +1,521 @@
-
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet"/>
+<html lang="ja"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&amp;display=swap" rel="stylesheet">
 <title>業務チェックリスト - QCB4 AR Store</title>
-<style>
+<style nonce="1Ex6Y4Mzj6NXU+xexGrjHg==">
 :root{--c:#2563EB;--c-l:#EFF6FF;--c-m:#BFDBFE;--c-d:#1D4ED8;--border:#E5E7EB;--text:#111827;--sub:#6B7280;--done-bg:#F3F4F6;--done-fg:#9CA3AF;--red:#EF4444;--radius:12px;--rs:6px;--shadow:0 1px 3px rgba(0,0,0,.07)}
 body.shift-early{--c:#2563EB;--c-l:#EFF6FF;--c-m:#BFDBFE;--c-d:#1D4ED8;--custom-bg:#DBEAFE;--custom-border:#60A5FA;background:#EBF5FF}
 body.shift-late{--c:#EA580C;--c-l:#FFF7ED;--c-m:#FED7AA;--c-d:#C2410C;--custom-bg:#FFEDD5;--custom-border:#FB923C;background:#FFF4E6}
@@ -98,7 +607,7 @@ body.shift-early .prog-fill,body.shift-late .prog-fill,body.shift-night .prog-fi
 body.collapsed #checklist,body.collapsed #completeBanner,body.collapsed #alertBanner,body.collapsed #wip,body.collapsed .footer,body.collapsed .add-item-btn{display:none}
 .footer{padding:10px 8px 6px;display:flex;justify-content:center;gap:8px}
 .reset-btn{background:#fff;border:1.5px solid #FCA5A5;color:var(--red);font-family:inherit;font-size:.75rem;font-weight:700;padding:6px 20px;border-radius:var(--radius);cursor:pointer;box-shadow:var(--shadow)}
-.reset-btn:hover{background:#[MAC_ADDRESS];border-color:var(--red)}
+.reset-btn:hover{background:#FEF2F2;border-color:var(--red)}
 .order-reset-btn{background:#fff;border:1.5px solid var(--c-m);color:var(--c);font-family:inherit;font-size:.75rem;font-weight:700;padding:6px 12px;border-radius:var(--radius);cursor:pointer;box-shadow:var(--shadow)}
 .order-reset-btn:hover{background:var(--c-l);border-color:var(--c)}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;align-items:center;justify-content:center;padding:16px}.overlay.on{display:flex}
@@ -114,7 +623,7 @@ body.collapsed #checklist,body.collapsed #completeBanner,body.collapsed #alertBa
 .hist-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .hist-title{font-size:.88rem;font-weight:800;color:var(--c-d)}
 .hist-close{background:none;border:1.5px solid var(--border);color:var(--sub);border-radius:var(--rs);padding:2px 8px;font-size:.7rem;font-weight:700;font-family:inherit;cursor:pointer}
-.hist-close:hover{background:#[MAC_ADDRESS];border-color:var(--red);color:var(--red)}
+.hist-close:hover{background:#FEF2F2;border-color:var(--red);color:var(--red)}
 .hist-list{display:flex;flex-direction:column;gap:5px;max-height:75vh;overflow-y:auto}
 .hist-item{border:1.5px solid var(--border);border-radius:var(--rs);overflow:hidden}
 .hist-item-hdr{display:flex;align-items:center;gap:7px;padding:7px 9px;background:#F9FAFB;cursor:pointer;transition:.12s}
@@ -127,6 +636,23 @@ body.collapsed #checklist,body.collapsed #completeBanner,body.collapsed #alertBa
 .hist-memo{margin:2px 0 2px 18px;padding:3px 7px;background:#F8FAFC;border-left:2px solid var(--c-m);font-size:.65rem;color:var(--sub);white-space:pre-wrap;word-break:break-word;border-radius:0 var(--rs) var(--rs) 0}
 .empty-msg{text-align:center;color:var(--sub);font-size:.75rem;padding:16px 0}
 #resetBanner{display:none;position:fixed;bottom:52px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;border-radius:999px;padding:5px 14px;font-size:.72rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:999;white-space:nowrap;pointer-events:none}
+/* Break time table */
+.break-col{width:340px;min-width:280px;flex-shrink:0;position:sticky;top:12px;margin-top:12px}
+.break-pad{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px}
+.break-title{font-size:.78rem;font-weight:800;color:var(--c);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.break-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.68rem;border:1.5px solid var(--border);border-radius:var(--rs);overflow:hidden}
+.break-tbl th{background:var(--c);color:#fff;font-weight:800;padding:6px 3px;text-align:center;white-space:nowrap}
+.break-tbl td{padding:5px 3px;text-align:center;border-top:1px solid var(--border);white-space:nowrap;line-height:1.35}
+.break-tbl td.sh{font-weight:800;color:#fff;width:34px}
+.break-tbl tr.g-b td.sh{background:#3B82F6}.break-tbl tr.g-b{background:#EFF6FF}
+.break-tbl tr.g-c td.sh{background:#10B981}.break-tbl tr.g-c{background:#ECFDF5}
+.break-tbl tr.g-f td.sh{background:#F97316}.break-tbl tr.g-f{background:#FFF7ED}
+.break-tbl tr.g-q td.sh{background:#7C3AED}.break-tbl tr.g-q{background:#F5F3FF}
+.break-tbl td.none{color:#D1D5DB}
+.break-tbl .note{font-size:.58rem;color:var(--sub)}
+.break-tbl td.now{background:#FEF08A!important;font-weight:800;color:#92400E;box-shadow:inset 0 0 0 2px #FACC15}
+.break-foot{margin-top:7px;font-size:.6rem;color:var(--sub);line-height:1.6}
+@media(max-width:1000px){.page-wrap{flex-wrap:wrap}.break-col{position:static;margin:0 auto 48px}}
 </style>
 </head>
 <body class="shift-early">
@@ -140,16 +666,16 @@ body.collapsed #checklist,body.collapsed #completeBanner,body.collapsed #alertBa
 <header>
 <div class="hdr-row1">
 <span class="hdr-title" id="hdrTitle">☀️ 早番チェックリスト</span>
-<span class="stars-wrap"><span class="star" style="--dur:1.8s;--delay:0s">✦</span><span class="star" style="--dur:2.4s;--delay:.6s">✦</span><span class="star" style="--dur:1.5s;--delay:1.1s">✦</span></span>
+<span class="stars-wrap"><span class="star" style="--dur: 1.8s; --delay: 0s;">✦</span><span class="star" style="--dur: 2.4s; --delay: .6s;">✦</span><span class="star" style="--dur: 1.5s; --delay: 1.1s;">✦</span></span>
 <span class="hdr-date" id="dateDisp"></span>
 <div class="hdr-btns"><button class="hbtn" id="collapseBtn" title="折りたたみ (ESC)">▼</button><button class="hbtn" id="histBtn" title="履歴">📋</button></div>
 </div>
-<div class="prog-row"><span>進捗</span><span><span class="prog-count"><span id="doneN">0</span>/<span id="totalN">0</span></span>&thinsp;<span class="prog-pct" id="pctDisp">0%</span></span></div>
-<div class="prog-track"><div class="prog-fill" id="progBar" style="width:0%"></div></div>
+<div class="prog-row"><span>進捗</span><span><span class="prog-count"><span id="doneN">0</span>/<span id="totalN">0</span></span> <span class="prog-pct" id="pctDisp">0%</span></span></div>
+<div class="prog-track"><div class="prog-fill" id="progBar" style="width: 0%;"></div></div>
 </header>
-<div id="alertBanner"><span>⏰ STOWER・FC移動の準備をしてください！</span><button id="alertOk">OK</button></div>
+<div id="alertBanner"><span id="alertMsg">⏰ STOWER・FC移動の準備をしてください！</span><button id="alertOk">OK</button></div>
 <div id="completeBanner"></div>
-<div id="wip">準備中です 🚧<br><small style="color:#9CA3AF">もうしばらくお待ちください</small></div>
+<div id="wip">準備中です 🚧<br><small style="color: rgb(156, 163, 175);">もうしばらくお待ちください</small></div>
 <div id="checklist"></div>
 <div class="add-item-btn" id="addItemBtn">＋ 項目を追加</div>
 <div class="footer"><button class="order-reset-btn" id="orderResetBtn">↩️ 順番リセット</button><button class="reset-btn" id="resetBtn">🔄 手動リセット</button></div>
@@ -169,12 +695,31 @@ body.collapsed #checklist,body.collapsed #completeBanner,body.collapsed #alertBa
 <div class="memo-pad-footer">自動保存 ・ シフト別に保存</div>
 </div>
 </div>
+<div class="break-col">
+<div class="break-pad">
+<div class="break-title"><span>☕</span> Inbound Stow 休憩時間</div>
+<table class="break-tbl" id="breakTbl">
+<thead><tr><th>Shift</th><th>勤務</th><th>小休憩①</th><th>昼休憩</th><th>小休憩②</th></tr></thead>
+<tbody>
+<tr class="g-b"><td class="sh">B5</td><td>8:00-13:00</td><td data-t="10:30-10:45">10:30-10:45</td><td class="none">－</td><td class="none">－</td></tr>
+<tr class="g-b"><td class="sh">B8</td><td>8:00-17:00</td><td data-t="10:30-10:45">10:30-10:45</td><td data-t="12:00-14:00">12:00-13:00<br>or 13:00-14:00<br><span class="note">※要メッセージ確認</span></td><td data-t="15:55-16:10">15:55-16:10</td></tr>
+<tr class="g-c"><td class="sh">C4</td><td>9:00-13:00</td><td data-t="10:30-10:45">10:30-10:45</td><td class="none">－</td><td class="none">－</td></tr>
+<tr class="g-c"><td class="sh">C6</td><td>9:00-16:00</td><td data-t="10:30-10:45">10:30-10:45</td><td data-t="13:00-14:00">13:00-14:00</td><td class="none">－</td></tr>
+<tr class="g-c"><td class="sh">C7</td><td>9:00-17:00</td><td data-t="10:30-10:45">10:30-10:45</td><td data-t="13:00-14:00">13:00-14:00</td><td data-t="15:55-16:10">15:55-16:10</td></tr>
+<tr class="g-c"><td class="sh">C8</td><td>9:00-18:00</td><td data-t="10:30-10:45">10:30-10:45</td><td data-t="13:00-14:00">13:00-14:00</td><td data-t="15:55-16:10">15:55-16:10</td></tr>
+<tr class="g-f"><td class="sh">F5</td><td>12:00-17:00</td><td data-t="14:00-14:15">14:00-14:15</td><td class="none">－</td><td class="none">－</td></tr>
+<tr class="g-f"><td class="sh">F8</td><td>12:00-21:00</td><td data-t="14:00-14:15">14:00-14:15</td><td data-t="16:05-17:05">16:05-17:05</td><td data-t="19:45-20:00">19:45-20:00</td></tr>
+<tr class="g-q"><td class="sh">Q8</td><td>21:00-6:00</td><td data-t="23:45-24:00">23:45-0:00</td><td data-t="1:30-2:30">1:30-2:30</td><td data-t="4:45-5:00">4:45-5:00</td></tr>
+</tbody>
+</table>
+<div class="break-foot">・休憩時間変更のメッセージが来た場合はそちらに従ってください。<br>・<span style="background: rgb(254, 240, 138); padding: 0px 3px; border-radius: 2px;">黄色</span>＝現在休憩中</div>
+</div>
+</div>
 </div>
 <div class="overlay" id="resetModal"><div class="modal"><div class="modal-icon">🗑️</div><h2>リセットの確認</h2><p>現在の状況を履歴に保存してリセットします。<br>この操作は元に戻せません。</p><div class="modal-btns"><button class="m-no" id="mNo">キャンセル</button><button class="m-yes" id="mYes">リセット</button></div></div></div>
-<div class="overlay" id="addModal"><div class="modal add-modal"><div class="modal-icon">➕</div><h2>項目を追加</h2><input type="text" id="addInput" placeholder="項目名を入力…"/><div class="modal-btns"><button class="m-no" id="addNo">キャンセル</button><button class="m-yes" id="addYes">追加</button></div></div></div>
+<div class="overlay" id="addModal"><div class="modal add-modal"><div class="modal-icon">➕</div><h2>項目を追加</h2><input type="text" id="addInput" placeholder="項目名を入力…"><div class="modal-btns"><button class="m-no" id="addNo">キャンセル</button><button class="m-yes" id="addYes">追加</button></div></div></div>
 <div id="histModal"><div class="hist-box"><div class="hist-hdr"><span class="hist-title" id="histTitle">📋 履歴（直近30日）</span><button class="hist-close" id="histClose">✕ 閉じる</button></div><div class="hist-list" id="histList"></div></div></div>
 <div id="resetBanner"></div>
-
 
 <script>
 'use strict';
@@ -193,9 +738,9 @@ details:['電欠に合わせて配置移動必須',null,'追加でコンソリ�
 tags:[['lh'],['kyou'],['toroku'],['toroku'],['annai'],['toroku'],['toroku'],['toroku'],['annai'],['kyou'],null,['toroku'],['toroku'],['toroku'],null,['lh'],['annai'],['kyou'],['toroku']]}
 };
 const SHIFTS={
-early:{label:'☀️ 早番',complete:'☀️ お疲れ様でした！',resetHour:5,resetMin:50,alertItems:[12,13],
+early:{label:'☀️ 早番',complete:'☀️ お疲れ様でした！',resetHour:5,resetMin:50,alertItems:[12,13],alertHour:11,alertMsg:'STOWER・FC移動の準備をしてください！',
 sk:'cl_early_data_v12',hk:'cl_early_hist_v12',rk:'cl_early_rdate_v12',mk:'cl_early_smemo_v12',ck:'cl_early_custom_v12',ok:'cl_early_order_v12'},
-late:{label:'🌤️ 遅番',complete:'🌤️ お疲れ様でした！',resetHour:11,resetMin:50,alertItems:[],
+late:{label:'🌤️ 遅番',complete:'🌤️ お疲れ様でした！',resetHour:11,resetMin:50,alertItems:[5,6],alertHour:15,alertMsg:'STOWER・FC移動の準備をしてください！',
 sk:'cl_late_data_v12',hk:'cl_late_hist_v12',rk:'cl_late_rdate_v12',mk:'cl_late_smemo_v12',ck:'cl_late_custom_v12',ok:'cl_late_order_v12'},
 night:{label:'🌙 夜勤',complete:'🌙 お疲れ様でした！',resetHour:20,resetMin:50,alertItems:[],
 sk:'cl_night_data_v12',hk:'cl_night_hist_v12',rk:'cl_night_rdate_v12',mk:'cl_night_smemo_v12',ck:'cl_night_custom_v12',ok:'cl_night_order_v12'}
@@ -204,7 +749,8 @@ const TAG_DEF={lh:{cls:'tag-lh',label:'🔴LH'},kyou:{cls:'tag-kyou',label:'📨
 const WD=['日','月','火','水','木','金','土'];
 let currentShift=localStorage.getItem('cl_shift')||'early';
 let collapsed=localStorage.getItem('cl_coll')==='true';
-let alertFired=false;let blinkTimer=null;let dragSrcIdx=null;
+let blinkTimer=null;let dragSrcIdx=null;
+let alertFired={};let alertTimers={};
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k))||null}catch{return null}};
 const sv=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const sdat=s=>ld(SHIFTS[s].sk)||{};const shis=s=>ld(SHIFTS[s].hk)||[];
@@ -248,7 +794,6 @@ function updProg(){const raw=getAllRaw(currentShift);const total=raw.shorts.leng
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function renderTags(tags,i){if(!tags||!tags[i]||!tags[i].length)return'';return'<span class="tags">'+tags[i].map(t=>`<span class="tag ${TAG_DEF[t].cls}">${TAG_DEF[t].label}</span>`).join('')+'</span>'}
 
-
 function buildList(){const s=SHIFTS[currentShift];const data=sdat(currentShift);const el=document.getElementById('checklist');const wip=document.getElementById('wip');const addBtn=document.getElementById('addItemBtn');el.innerHTML='';
 const base=getBaseItems(currentShift);if(!base){el.style.display='none';wip.classList.add('on');addBtn.style.display='none';document.getElementById('completeBanner').classList.remove('on');updProg();return}
 el.style.display='flex';wip.classList.remove('on');addBtn.style.display='block';
@@ -266,7 +811,7 @@ html+=`<div class="memo-area" id="ma${i}"><textarea placeholder="メモを入力
 li.innerHTML=html;el.appendChild(li)});updProg();setupEvents();setupDrag()}
 
 function setupEvents(){
-document.querySelectorAll('.chk input').forEach(cb=>{cb.addEventListener('change',function(){const li=this.closest('.item');const origIdx=li.dataset.idx;li.classList.toggle('done',this.checked);const data=sdat(currentShift);if(!data[`t${origIdx}`])data[`t${origIdx}`]={};data[`t${origIdx}`].checked=this.checked;sv(SHIFTS[currentShift].sk,data);updProg()})});
+document.querySelectorAll('.chk input').forEach(cb=>{cb.addEventListener('change',function(){const li=this.closest('.item');const origIdx=li.dataset.idx;li.classList.toggle('done',this.checked);if(this.checked)li.classList.remove('alert-hl','alert-blink');const data=sdat(currentShift);if(!data[`t${origIdx}`])data[`t${origIdx}`]={};data[`t${origIdx}`].checked=this.checked;sv(SHIFTS[currentShift].sk,data);updProg()})});
 document.querySelectorAll('.detail-btn').forEach(b=>{b.addEventListener('click',function(){const i=this.dataset.i;const p=document.getElementById('dp'+i);const o=p.classList.toggle('open');this.classList.toggle('open',o);this.textContent=o?'▼':'▶'})});
 document.querySelectorAll('.mbtn').forEach(b=>{b.addEventListener('click',function(){const i=this.dataset.i;const a=document.getElementById('ma'+i);const o=a.classList.toggle('open');this.classList.toggle('open',o);if(o)a.querySelector('textarea').focus()})});
 document.querySelectorAll('.memo-area textarea').forEach(ta=>{ta.addEventListener('input',function(){const origIdx=this.dataset.orig;const data=sdat(currentShift);if(!data[`t${origIdx}`])data[`t${origIdx}`]={};data[`t${origIdx}`].memo=this.value;sv(SHIFTS[currentShift].sk,data);const btn=this.closest('.item').querySelector('.mbtn');btn.classList.toggle('has-memo',!!this.value.trim())})});
@@ -288,7 +833,7 @@ document.body.className='shift-'+shift;currentShift=shift;localStorage.setItem('
 const titles={'early':'☀️ 早番チェックリスト','late':'🌤️ 遅番チェックリスト','night':'🌙 夜勤チェックリスト'};
 document.getElementById('hdrTitle').textContent=titles[shift];
 if(collapsed)document.body.classList.add('collapsed');
-buildList();loadMemo();checkAlert()}
+buildList();loadMemo()}
 document.querySelectorAll('.tab').forEach(t=>{t.addEventListener('click',function(){switchShift(this.dataset.shift)})});
 
 function applyCollapse(){const btn=document.getElementById('collapseBtn');if(collapsed){document.body.classList.add('collapsed');btn.textContent='▲'}else{document.body.classList.remove('collapsed');btn.textContent='▼'}}
@@ -308,9 +853,15 @@ document.getElementById('addModal').addEventListener('click',e=>{if(e.target===e
 document.getElementById('addYes').addEventListener('click',()=>{const v=document.getElementById('addInput').value.trim();if(!v)return;const custom=getCustom(currentShift);custom.push({title:v});saveCustom(currentShift,custom);const order=getOrder(currentShift);if(order){const raw=getAllRaw(currentShift);order.push(raw.shorts.length-1);saveOrder(currentShift,order)}document.getElementById('addModal').classList.remove('on');buildList()});
 document.getElementById('addInput').addEventListener('keydown',e=>{if(e.key==='Enter'){document.getElementById('addYes').click()}});
 
-
-function checkAlert(){if(currentShift!=='early'||alertFired)return;const n=new Date();if(n.getHours()>=11){fireAlert();return}setTimeout(()=>{const now=new Date();if(now.getHours()>=11&&!alertFired)fireAlert()},((11-n.getHours())*60-n.getMinutes())*60000)}
-function fireAlert(){if(alertFired)return;alertFired=true;const s=SHIFTS.early;if(!s.alertItems.length)return;document.getElementById('alertBanner').classList.add('on');const ordered=getOrderedItems('early');s.alertItems.forEach(origIdx=>{const pos=ordered.order.indexOf(origIdx);if(pos===-1)return;const li=document.querySelectorAll('.item')[pos];if(li&&!li.classList.contains('done')){li.classList.add('alert-hl','alert-blink')}});if('Notification'in window&&Notification.permission==='granted'){new Notification('⏰ 早番アラート',{body:'STOWER・FC移動の準備をしてください！'})}blinkTimer=setTimeout(()=>{document.querySelectorAll('.alert-blink').forEach(el=>el.classList.remove('alert-blink'))},30000)}
+// Shift alerts: fire at alertHour for each shift (early 11:00 / late 15:00)
+function scheduleAlerts(){Object.keys(SHIFTS).forEach(shift=>{const s=SHIFTS[shift];if(!s.alertItems||!s.alertItems.length||s.alertHour==null)return;const n=new Date();if(n.getHours()>=s.alertHour){alertFired[shift]=true;return}const t=new Date(n);t.setHours(s.alertHour,0,0,0);alertTimers[shift]=setTimeout(()=>fireAlert(shift),t-n)})}
+function fireAlert(shift){if(alertFired[shift])return;alertFired[shift]=true;const s=SHIFTS[shift];
+if(currentShift!==shift)switchShift(shift);
+if(collapsed){collapsed=false;localStorage.setItem('cl_coll',false);applyCollapse()}
+document.getElementById('alertMsg').textContent='⏰ '+s.alertMsg;document.getElementById('alertBanner').classList.add('on');
+const ordered=getOrderedItems(shift);s.alertItems.forEach(origIdx=>{const pos=ordered.order.indexOf(origIdx);if(pos===-1)return;const li=document.querySelectorAll('.item')[pos];if(li&&!li.classList.contains('done'))li.classList.add('alert-hl','alert-blink')});
+if('Notification'in window&&Notification.permission==='granted'){new Notification(`⏰ ${s.label}アラート`,{body:s.alertMsg})}
+if(blinkTimer)clearTimeout(blinkTimer);blinkTimer=setTimeout(()=>{document.querySelectorAll('.alert-blink').forEach(el=>el.classList.remove('alert-blink'))},30000)}
 document.getElementById('alertOk').addEventListener('click',()=>{document.getElementById('alertBanner').classList.remove('on');if(blinkTimer)clearTimeout(blinkTimer);document.querySelectorAll('.alert-blink').forEach(el=>el.classList.remove('alert-blink'))});
 
 document.getElementById('histBtn').addEventListener('click',openHist);
@@ -321,7 +872,7 @@ function closeHist(){document.getElementById('histModal').classList.remove('on')
 function renderHist(){const s=SHIFTS[currentShift];const list=shis(currentShift);document.getElementById('histTitle').textContent=`📋 ${s.label} 履歴（直近30日）`;const con=document.getElementById('histList');con.innerHTML='';
 if(!list.length){con.innerHTML='<div class="empty-msg">履歴はまだありません。<br>リセット後に記録されます。</div>';return}
 list.forEach(h=>{const pct=h.total?Math.round(h.checked/h.total*100):0;const dow=WD[dObj(h.date).getDay()];const wrap=document.createElement('div');wrap.className='hist-item';const hdr=document.createElement('div');hdr.className='hist-item-hdr';
-hdr.innerHTML=`<span class="hi-date">${h.date}（${dow}）</span><span class="hi-score">${h.checked}/${h.total}　${pct}%</span><span class="hi-arrow">▼</span>`;
+hdr.innerHTML=`<span class="hi-date">${h.date}（${dow}）</span><span class="hi-score">${h.checked}/${h.total} ${pct}%</span><span class="hi-arrow">▼</span>`;
 const body=document.createElement('div');body.className='hist-item-body';const ul=document.createElement('ul');ul.className='hist-task-list';const raw=getAllRaw(currentShift);
 raw.shorts.forEach((title,i)=>{const done=!!h.data?.[`t${i}`]?.checked;const memo=h.data?.[`t${i}`]?.memo||'';const li=document.createElement('li');li.className='ht'+(done?' done':'');li.innerHTML=`<span class="ht-ck">${done?'✅':'☐'}</span><span>${esc(title)}</span>`;ul.appendChild(li);
 if(memo.trim()){const m=document.createElement('div');m.className='hist-memo';m.textContent=memo;ul.appendChild(m)}});
@@ -329,9 +880,14 @@ if(h.memo){const md=document.createElement('div');md.className='hist-memo';md.st
 body.appendChild(ul);wrap.appendChild(hdr);wrap.appendChild(body);
 hdr.addEventListener('click',()=>{const o=body.classList.toggle('on');hdr.querySelector('.hi-arrow').textContent=o?'▲':'▼'});con.appendChild(wrap)})}
 
-document.addEventListener('click',function reqN(){if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();document.removeEventListener('click',reqN)},{once:true});
-setDate();Object.keys(SHIFTS).forEach(s=>checkAutoReset(s));if(new Date().getHours()>=11)alertFired=true;switchShift(currentShift);applyCollapse();loadMemo();
-</script>
-</body>
-</html>
+// Highlight the break cell that is currently active
+function updateBreakNow(){const n=new Date();const cur=n.getHours()*60+n.getMinutes();
+document.querySelectorAll('#breakTbl td[data-t]').forEach(td=>{const[a,b]=td.dataset.t.split('-').map(x=>{const[h,m]=x.split(':').map(Number);return h*60+m});td.classList.toggle('now',cur>=a&&cur<b)})}
 
+document.addEventListener('click',function reqN(){if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();document.removeEventListener('click',reqN)},{once:true});
+setDate();Object.keys(SHIFTS).forEach(s=>checkAutoReset(s));scheduleAlerts();switchShift(currentShift);applyCollapse();loadMemo();
+updateBreakNow();setInterval(updateBreakNow,30000);
+</script>
+
+
+</body></html>
