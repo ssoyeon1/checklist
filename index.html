@@ -515,7 +515,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&amp;display=swap" rel="stylesheet">
 <title>業務チェックリスト - QCB4 AR Store</title>
-<style nonce="1Ex6Y4Mzj6NXU+xexGrjHg==">
+<style nonce="Od53WPTcYH+tw1WR13m+IA==">
 :root{--c:#2563EB;--c-l:#EFF6FF;--c-m:#BFDBFE;--c-d:#1D4ED8;--border:#E5E7EB;--text:#111827;--sub:#6B7280;--done-bg:#F3F4F6;--done-fg:#9CA3AF;--red:#EF4444;--radius:12px;--rs:6px;--shadow:0 1px 3px rgba(0,0,0,.07)}
 body.shift-early{--c:#2563EB;--c-l:#EFF6FF;--c-m:#BFDBFE;--c-d:#1D4ED8;--custom-bg:#DBEAFE;--custom-border:#60A5FA;background:#EBF5FF}
 body.shift-late{--c:#EA580C;--c-l:#FFF7ED;--c-m:#FED7AA;--c-d:#C2410C;--custom-bg:#FFEDD5;--custom-border:#FB923C;background:#FFF4E6}
@@ -637,13 +637,14 @@ body.collapsed #checklist,body.collapsed #completeBanner,body.collapsed #alertBa
 .empty-msg{text-align:center;color:var(--sub);font-size:.75rem;padding:16px 0}
 #resetBanner{display:none;position:fixed;bottom:52px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;border-radius:999px;padding:5px 14px;font-size:.72rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:999;white-space:nowrap;pointer-events:none}
 /* Break time table */
-.break-col{width:340px;min-width:280px;flex-shrink:0;position:sticky;top:12px;margin-top:12px}
+.break-col{width:380px;min-width:300px;flex-shrink:0;position:sticky;top:12px;margin-top:12px}
 .break-pad{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px}
 .break-title{font-size:.78rem;font-weight:800;color:var(--c);margin-bottom:8px;display:flex;align-items:center;gap:5px}
-.break-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.68rem;border:1.5px solid var(--border);border-radius:var(--rs);overflow:hidden}
-.break-tbl th{background:var(--c);color:#fff;font-weight:800;padding:6px 3px;text-align:center;white-space:nowrap}
-.break-tbl td{padding:5px 3px;text-align:center;border-top:1px solid var(--border);white-space:nowrap;line-height:1.35}
-.break-tbl td.sh{font-weight:800;color:#fff;width:34px}
+.break-tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.62rem;border:1.5px solid var(--border);border-radius:var(--rs);overflow:hidden}
+.break-tbl th{background:var(--c);color:#fff;font-weight:800;padding:6px 2px;text-align:center;white-space:nowrap}
+.break-tbl td{padding:5px 2px;text-align:center;border-top:1px solid var(--border);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.break-tbl th:first-child,.break-tbl td.sh{width:32px}
+.break-tbl td.sh{font-weight:800;color:#fff}
 .break-tbl tr.g-b td.sh{background:#3B82F6}.break-tbl tr.g-b{background:#EFF6FF}
 .break-tbl tr.g-c td.sh{background:#10B981}.break-tbl tr.g-c{background:#ECFDF5}
 .break-tbl tr.g-f td.sh{background:#F97316}.break-tbl tr.g-f{background:#FFF7ED}
@@ -723,6 +724,9 @@ body.collapsed #checklist,body.collapsed #completeBanner,body.collapsed #alertBa
 
 <script>
 'use strict';
+// Safe storage wrapper (falls back to memory when localStorage is blocked)
+const LS=(()=>{try{const t='__t';window.localStorage.setItem(t,'1');window.localStorage.removeItem(t);return window.localStorage}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
+const canNotify=()=>{try{return 'Notification' in window}catch(e){return false}};
 const DEFAULT_ITEMS={
 early:{
 short:['電欠確認 ⇒ LH','開幕配置共有','無断電欠確認','コンソリ登録','9時配置共有','C勤朝礼（Slack）','AR実力値送信','配置作成（10~14時）⇒ LH','OT反映（C勤・B5）','IXD Plan報告','SPPRTRカウント','早退・電欠 ⇒ LH','STOWER移動','FC移動（無線）','Day浅・FCTR確認','12時朝礼・ROLE共有','12時配置共有','B5・C4 OT案内'],
@@ -747,12 +751,12 @@ sk:'cl_night_data_v12',hk:'cl_night_hist_v12',rk:'cl_night_rdate_v12',mk:'cl_nig
 };
 const TAG_DEF={lh:{cls:'tag-lh',label:'🔴LH'},kyou:{cls:'tag-kyou',label:'📨共有'},annai:{cls:'tag-annai',label:'📻案内'},toroku:{cls:'tag-toroku',label:'📎登録'}};
 const WD=['日','月','火','水','木','金','土'];
-let currentShift=localStorage.getItem('cl_shift')||'early';
-let collapsed=localStorage.getItem('cl_coll')==='true';
+let currentShift=LS.getItem('cl_shift')||'early';
+let collapsed=LS.getItem('cl_coll')==='true';
 let blinkTimer=null;let dragSrcIdx=null;
 let alertFired={};let alertTimers={};
-const ld=k=>{try{return JSON.parse(localStorage.getItem(k))||null}catch{return null}};
-const sv=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const ld=k=>{try{return JSON.parse(LS.getItem(k))||null}catch{return null}};
+const sv=(k,v)=>LS.setItem(k,JSON.stringify(v));
 const sdat=s=>ld(SHIFTS[s].sk)||{};const shis=s=>ld(SHIFTS[s].hk)||[];
 const getCustom=s=>ld(SHIFTS[s].ck)||[];
 const saveCustom=(s,arr)=>sv(SHIFTS[s].ck,arr);
@@ -773,8 +777,8 @@ function todayStr(){const n=new Date();return`${n.getFullYear()}/${String(n.getM
 function dObj(s){const[y,m,d]=s.split('/').map(Number);return new Date(y,m-1,d)}
 function setDate(){const n=new Date();document.getElementById('dateDisp').textContent=`${n.getFullYear()}/${String(n.getMonth()+1).padStart(2,'0')}/${String(n.getDate()).padStart(2,'0')}（${WD[n.getDay()]}）`}
 
-function loadMemo(){const memo=document.getElementById('sideMemo');memo.innerHTML=localStorage.getItem(SHIFTS[currentShift].mk)||''}
-function saveMemo(){localStorage.setItem(SHIFTS[currentShift].mk,document.getElementById('sideMemo').innerHTML)}
+function loadMemo(){const memo=document.getElementById('sideMemo');memo.innerHTML=LS.getItem(SHIFTS[currentShift].mk)||''}
+function saveMemo(){LS.setItem(SHIFTS[currentShift].mk,document.getElementById('sideMemo').innerHTML)}
 document.getElementById('sideMemo').addEventListener('input',saveMemo);
 
 document.getElementById('tbBold').addEventListener('click',function(e){e.preventDefault();document.execCommand('bold',false,null);document.getElementById('sideMemo').focus();updateToolbar()});
@@ -787,7 +791,7 @@ function updateToolbar(){document.getElementById('tbBold').classList.toggle('act
 document.getElementById('sideMemo').addEventListener('keyup',updateToolbar);
 document.getElementById('sideMemo').addEventListener('mouseup',updateToolbar);
 
-function doReset(shift,auto){const s=SHIFTS[shift];const data=sdat(shift);const today=todayStr();const raw=getAllRaw(shift);const checked=Object.values(data).filter(v=>v?.checked).length;const h=shis(shift);h.unshift({date:today,checked,total:raw.shorts.length,data,memo:localStorage.getItem(s.mk)||''});const cut=new Date();cut.setDate(cut.getDate()-30);sv(s.hk,h.filter(x=>dObj(x.date)>=cut));sv(s.sk,{});sv(s.rk,today);localStorage.setItem(s.mk,'');if(shift===currentShift){buildList();loadMemo()}if(auto){const b=document.getElementById('resetBanner');b.textContent=`✅ ${SHIFTS[shift].label} 自動リセット完了`;b.style.display='block';setTimeout(()=>b.style.display='none',4000)}}
+function doReset(shift,auto){const s=SHIFTS[shift];const data=sdat(shift);const today=todayStr();const raw=getAllRaw(shift);const checked=Object.values(data).filter(v=>v?.checked).length;const h=shis(shift);h.unshift({date:today,checked,total:raw.shorts.length,data,memo:LS.getItem(s.mk)||''});const cut=new Date();cut.setDate(cut.getDate()-30);sv(s.hk,h.filter(x=>dObj(x.date)>=cut));sv(s.sk,{});sv(s.rk,today);LS.setItem(s.mk,'');if(shift===currentShift){buildList();loadMemo()}if(auto){const b=document.getElementById('resetBanner');b.textContent=`✅ ${SHIFTS[shift].label} 自動リセット完了`;b.style.display='block';setTimeout(()=>b.style.display='none',4000)}}
 function checkAutoReset(shift){const s=SHIFTS[shift];if(ld(s.rk)===todayStr())return;const n=new Date();if(n.getHours()>s.resetHour||(n.getHours()===s.resetHour&&n.getMinutes()>=s.resetMin))doReset(shift,true)}
 setInterval(()=>{const n=new Date();Object.keys(SHIFTS).forEach(shift=>{const s=SHIFTS[shift];if(n.getHours()===s.resetHour&&n.getMinutes()===s.resetMin&&ld(s.rk)!==todayStr())doReset(shift,true)})},60000);
 function updProg(){const raw=getAllRaw(currentShift);const total=raw.shorts.length;const checked=document.querySelectorAll('.chk input:checked').length;const pct=total?Math.round(checked/total*100):0;document.getElementById('doneN').textContent=checked;document.getElementById('totalN').textContent=total;document.getElementById('pctDisp').textContent=pct+'%';document.getElementById('progBar').style.width=pct+'%';const cb=document.getElementById('completeBanner');if(checked===total&&total>0){cb.textContent=SHIFTS[currentShift].complete;cb.classList.add('on')}else{cb.classList.remove('on')}}
@@ -829,7 +833,7 @@ const ordered=getOrderedItems(currentShift);const order=[...ordered.order];const
 
 function switchShift(shift){
 document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('active',t.dataset.shift===shift)});
-document.body.className='shift-'+shift;currentShift=shift;localStorage.setItem('cl_shift',shift);
+document.body.className='shift-'+shift;currentShift=shift;LS.setItem('cl_shift',shift);
 const titles={'early':'☀️ 早番チェックリスト','late':'🌤️ 遅番チェックリスト','night':'🌙 夜勤チェックリスト'};
 document.getElementById('hdrTitle').textContent=titles[shift];
 if(collapsed)document.body.classList.add('collapsed');
@@ -837,15 +841,15 @@ buildList();loadMemo()}
 document.querySelectorAll('.tab').forEach(t=>{t.addEventListener('click',function(){switchShift(this.dataset.shift)})});
 
 function applyCollapse(){const btn=document.getElementById('collapseBtn');if(collapsed){document.body.classList.add('collapsed');btn.textContent='▲'}else{document.body.classList.remove('collapsed');btn.textContent='▼'}}
-document.getElementById('collapseBtn').addEventListener('click',()=>{collapsed=!collapsed;localStorage.setItem('cl_coll',collapsed);applyCollapse()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){collapsed=!collapsed;localStorage.setItem('cl_coll',collapsed);applyCollapse()}});
+document.getElementById('collapseBtn').addEventListener('click',()=>{collapsed=!collapsed;LS.setItem('cl_coll',collapsed);applyCollapse()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){collapsed=!collapsed;LS.setItem('cl_coll',collapsed);applyCollapse()}});
 
 document.getElementById('resetBtn').addEventListener('click',()=>{document.getElementById('resetModal').classList.add('on')});
 document.getElementById('mNo').addEventListener('click',()=>{document.getElementById('resetModal').classList.remove('on')});
 document.getElementById('resetModal').addEventListener('click',e=>{if(e.target===e.currentTarget)document.getElementById('resetModal').classList.remove('on')});
 document.getElementById('mYes').addEventListener('click',()=>{document.getElementById('resetModal').classList.remove('on');doReset(currentShift,false)});
 
-document.getElementById('orderResetBtn').addEventListener('click',()=>{if(!confirm('並び順をデフォルトに戻しますか？'))return;localStorage.removeItem(SHIFTS[currentShift].ok);buildList()});
+document.getElementById('orderResetBtn').addEventListener('click',()=>{if(!confirm('並び順をデフォルトに戻しますか？'))return;LS.removeItem(SHIFTS[currentShift].ok);buildList()});
 
 document.getElementById('addItemBtn').addEventListener('click',()=>{document.getElementById('addInput').value='';document.getElementById('addModal').classList.add('on');document.getElementById('addInput').focus()});
 document.getElementById('addNo').addEventListener('click',()=>{document.getElementById('addModal').classList.remove('on')});
@@ -857,10 +861,10 @@ document.getElementById('addInput').addEventListener('keydown',e=>{if(e.key==='E
 function scheduleAlerts(){Object.keys(SHIFTS).forEach(shift=>{const s=SHIFTS[shift];if(!s.alertItems||!s.alertItems.length||s.alertHour==null)return;const n=new Date();if(n.getHours()>=s.alertHour){alertFired[shift]=true;return}const t=new Date(n);t.setHours(s.alertHour,0,0,0);alertTimers[shift]=setTimeout(()=>fireAlert(shift),t-n)})}
 function fireAlert(shift){if(alertFired[shift])return;alertFired[shift]=true;const s=SHIFTS[shift];
 if(currentShift!==shift)switchShift(shift);
-if(collapsed){collapsed=false;localStorage.setItem('cl_coll',false);applyCollapse()}
+if(collapsed){collapsed=false;LS.setItem('cl_coll',false);applyCollapse()}
 document.getElementById('alertMsg').textContent='⏰ '+s.alertMsg;document.getElementById('alertBanner').classList.add('on');
 const ordered=getOrderedItems(shift);s.alertItems.forEach(origIdx=>{const pos=ordered.order.indexOf(origIdx);if(pos===-1)return;const li=document.querySelectorAll('.item')[pos];if(li&&!li.classList.contains('done'))li.classList.add('alert-hl','alert-blink')});
-if('Notification'in window&&Notification.permission==='granted'){new Notification(`⏰ ${s.label}アラート`,{body:s.alertMsg})}
+try{if(canNotify()&&Notification.permission==='granted'){new Notification(`⏰ ${s.label}アラート`,{body:s.alertMsg})}}catch(e){}
 if(blinkTimer)clearTimeout(blinkTimer);blinkTimer=setTimeout(()=>{document.querySelectorAll('.alert-blink').forEach(el=>el.classList.remove('alert-blink'))},30000)}
 document.getElementById('alertOk').addEventListener('click',()=>{document.getElementById('alertBanner').classList.remove('on');if(blinkTimer)clearTimeout(blinkTimer);document.querySelectorAll('.alert-blink').forEach(el=>el.classList.remove('alert-blink'))});
 
@@ -884,7 +888,7 @@ hdr.addEventListener('click',()=>{const o=body.classList.toggle('on');hdr.queryS
 function updateBreakNow(){const n=new Date();const cur=n.getHours()*60+n.getMinutes();
 document.querySelectorAll('#breakTbl td[data-t]').forEach(td=>{const[a,b]=td.dataset.t.split('-').map(x=>{const[h,m]=x.split(':').map(Number);return h*60+m});td.classList.toggle('now',cur>=a&&cur<b)})}
 
-document.addEventListener('click',function reqN(){if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();document.removeEventListener('click',reqN)},{once:true});
+document.addEventListener('click',function reqN(){try{if(canNotify()&&Notification.permission==='default')Notification.requestPermission()}catch(e){}document.removeEventListener('click',reqN)},{once:true});
 setDate();Object.keys(SHIFTS).forEach(s=>checkAutoReset(s));scheduleAlerts();switchShift(currentShift);applyCollapse();loadMemo();
 updateBreakNow();setInterval(updateBreakNow,30000);
 </script>
