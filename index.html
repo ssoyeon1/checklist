@@ -594,6 +594,9 @@ body.shift-early .prog-fill,body.shift-late .prog-fill,body.shift-night .prog-fi
 .detail-btn:hover{color:var(--c);background:var(--c-l)}.detail-btn.open{color:var(--c)}
 .detail-panel{display:none;margin:0 9px 7px 46px}.detail-panel.open{display:block}
 .detail-content{padding:5px 8px;background:var(--c-l);border-left:3px solid var(--c-m);border-radius:0 var(--rs) var(--rs) 0;font-size:.7rem;color:var(--c-d);line-height:1.55}
+.detail-content{user-select:text;-webkit-user-select:text;cursor:text}
+.copy-btn{margin-top:4px;background:#fff;border:1.5px solid var(--c-m);color:var(--c);border-radius:var(--rs);padding:2px 8px;font-size:.68rem;font-weight:700;font-family:inherit;cursor:pointer}
+.copy-btn:hover{background:var(--c-l);border-color:var(--c)}
 .del-btn{flex-shrink:0;background:none;border:none;color:#D1D5DB;font-size:.7rem;cursor:pointer;padding:1px 3px;transition:.12s;margin-top:2px}
 .del-btn:hover{color:var(--red)}
 .mbtn{flex-shrink:0;background:none;border:1.5px solid var(--border);color:var(--sub);border-radius:var(--rs);width:22px;height:22px;font-size:.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.12s}
@@ -737,9 +740,9 @@ short:['21時配置作成 ⇒ 夜勤LH','夜勤実力値共有（Slack）','14�
 details:['電欠に合わせて配置移動必須。夜勤LH更新',null,'C勤休憩戻り、移動がある場合、F勤の15分休憩後、移動依頼','F5は休憩ないので注意','BOT配置','F5：16時からの配置。B8等々：15分休憩後の配置。F8：1時間休憩後の配置','B8等々：最新の配置からIDコピして16時に貼る→無線でB8の15分休憩後の配置案内。F8：最新の配置からIDコピして17時に貼る→無線で1時間休憩後の配置案内','E勤朝礼更新・トレーナー当てる・Operation共有',null,null,'仮Plan見ながら作成。Day浅、FCTR含めて','変更ある場合、20時のF勤は配置移動案内',null,'遅番トレーナー当てる','配置変更ある場合が多いので50分くらいまで待ってから共有','コンソリがある場合、エリジ付与依頼、間接登録'],
 tags:[['lh'],['kyou'],['toroku'],['toroku'],['toroku'],['annai'],['annai'],['kyou'],null,['annai'],['lh'],['annai'],['annai'],['kyou'],['kyou'],['toroku']]},
 night:{
-short:['夜勤電欠確認 ⇒ LH','開幕配置共有','コンソリ登録','AR実力値送信','他工程移動依頼対応','9時・12時配置作成','13時・14時配置作成','お昼休憩後配置作成','お昼休憩後配置案内','お昼休憩後配置operation共有','ーお昼休憩ー','OT集約登録','OT配置作成（30デジコ）','IXD Plan報告','SPPRTRカウント','早退・電欠 ⇒ LH','OT案内（FC・STOWER）','早番朝礼アサイン・ROLE共有','朝礼資料作成'],
-details:['電欠に合わせて配置移動必須',null,'追加でコンソリ発生した際には階層に合わせてエリジ付与お願い',null,'各工程別に移動要請がある場合に対応する','仮日勤PLAN確認して必要に応じてByName共有','仮日勤PLAN確認して必要に応じてByName共有','仮日勤PLAN確認して必要に応じてByName共有',null,null,null,null,null,null,null,null,'OT発生時、全シフト30時から残業反映後、FC・STOWERさんに案内','早番朝礼の場所アサインとROLE共有を行う',null],
-tags:[['lh'],['kyou'],['toroku'],['toroku'],['annai'],['toroku'],['toroku'],['toroku'],['annai'],['kyou'],null,['toroku'],['toroku'],['toroku'],null,['lh'],['annai'],['kyou'],['toroku']]}
+short:['夜勤電欠確認 ⇒ LH','開幕配置共有','コンソリ登録','AR実力値送信','FloorBlitiz対象外選定','他工程移動依頼対応','9時・12時配置作成','13時・14時配置作成','お昼休憩後配置作成','お昼休憩後配置案内','お昼休憩後配置operation共有','ーお昼休憩ー','OT集約登録','OT配置作成（30デジコ）','IXD Plan報告','SPPRTRカウント','早退・電欠 ⇒ LH','OT案内（FC・STOWER）','早番朝礼アサイン・ROLE共有','朝礼資料作成'],
+details:['電欠に合わせて配置移動必須',null,'追加でコンソリ発生した際には階層に合わせてエリジ付与お願い',null,'対象者：imaymiyu, uyamagaa, ckiuchim, okamofgo, itakahhi, yosuekus, yasnaobu, takayoao, muradaki, joyasami, misakotg, takayosx','各工程別に移動要請がある場合に対応する','仮日勤PLAN確認して必要に応じてByName共有','仮日勤PLAN確認して必要に応じてByName共有','仮日勤PLAN確認して必要に応じてByName共有',null,null,null,null,null,null,null,null,'OT発生時、全シフト30時から残業反映後、FC・STOWERさんに案内','早番朝礼の場所アサインとROLE共有を行う',null],
+tags:[['lh'],['kyou'],['toroku'],['toroku'],null,['annai'],['toroku'],['toroku'],['toroku'],['annai'],['kyou'],null,['toroku'],['toroku'],['toroku'],null,['lh'],['annai'],['kyou'],['toroku']]}
 };
 const SHIFTS={
 early:{label:'☀️ 早番',complete:'☀️ お疲れ様でした！',resetHour:5,resetMin:50,alertItems:[12,13],alertHour:11,alertMsg:'STOWER・FC移動の準備をしてください！',
@@ -810,11 +813,13 @@ if(det)html+=`<button class="detail-btn" data-i="${i}" data-orig="${origIdx}">�
 html+=`<button class="mbtn" data-i="${i}" data-orig="${origIdx}">✎</button>`;
 if(isCustom)html+=`<button class="del-btn" data-ci="${origIdx-baseLen}" title="削除">✕</button>`;
 html+=`</div>`;
-if(det)html+=`<div class="detail-panel" id="dp${i}"><div class="detail-content">${esc(det)}</div></div>`;
+if(det)html+=`<div class="detail-panel" id="dp${i}"><div class="detail-content">${esc(det)}${det.startsWith('対象者：')?'<br><button class="copy-btn" data-copy="'+esc(det.slice(4))+'">📋 コピー</button>':''}</div></div>`;
 html+=`<div class="memo-area" id="ma${i}"><textarea placeholder="メモを入力…" data-orig="${origIdx}">${esc(memo)}</textarea></div>`;
 li.innerHTML=html;el.appendChild(li)});updProg();setupEvents();setupDrag()}
 
 function setupEvents(){
+document.querySelectorAll('.detail-content').forEach(dc=>{const li=dc.closest('.item');dc.addEventListener('mousedown',()=>{li.draggable=false});['mouseup','mouseleave'].forEach(ev=>dc.addEventListener(ev,()=>{li.draggable=true}))});
+document.querySelectorAll('.copy-btn').forEach(b=>{b.addEventListener('click',function(){const t=this.dataset.copy;const done=()=>{this.textContent='✅ コピーしました';setTimeout(()=>{this.textContent='📋 コピー'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>{})}else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}})});
 document.querySelectorAll('.chk input').forEach(cb=>{cb.addEventListener('change',function(){const li=this.closest('.item');const origIdx=li.dataset.idx;li.classList.toggle('done',this.checked);if(this.checked)li.classList.remove('alert-hl','alert-blink');const data=sdat(currentShift);if(!data[`t${origIdx}`])data[`t${origIdx}`]={};data[`t${origIdx}`].checked=this.checked;sv(SHIFTS[currentShift].sk,data);updProg()})});
 document.querySelectorAll('.detail-btn').forEach(b=>{b.addEventListener('click',function(){const i=this.dataset.i;const p=document.getElementById('dp'+i);const o=p.classList.toggle('open');this.classList.toggle('open',o);this.textContent=o?'▼':'▶'})});
 document.querySelectorAll('.mbtn').forEach(b=>{b.addEventListener('click',function(){const i=this.dataset.i;const a=document.getElementById('ma'+i);const o=a.classList.toggle('open');this.classList.toggle('open',o);if(o)a.querySelector('textarea').focus()})});
